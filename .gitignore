@@ -1,0 +1,22 @@
+# Rust build output
+/target/
+
+# Release builds (upload these to GitHub Releases instead)
+/dist/
+*.zip
+*.exe
+
+# Local test data, probes and screenshots
+/shots/
+
+# Portable-mode data written next to the program
+/data/
+
+# Editor / OS files
+.vs/
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+Desktop.ini
+.DS_Store

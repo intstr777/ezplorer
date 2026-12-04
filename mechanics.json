@@ -1,0 +1,940 @@
+{
+  "version": 1,
+  "values": [
+    {
+      "name": "ftp default port",
+      "group": "remote",
+      "value": 21,
+      "source": "FTP standard (RFC 959)"
+    },
+    {
+      "name": "sftp default port",
+      "group": "remote",
+      "value": 22,
+      "source": "SSH standard (RFC 4253)"
+    },
+    {
+      "name": "default login",
+      "group": "remote",
+      "value": "password",
+      "source": "asked for by the person (2026-11-28)"
+    },
+    {
+      "name": "ftps mode",
+      "group": "remote",
+      "value": "explicit TLS (AUTH TLS), OS certificate check",
+      "source": "Ezplorer's own FTP code (remote/ftp/control.rs) with native-tls"
+    },
+    {
+      "name": "host key fingerprint",
+      "group": "remote",
+      "value": "SHA-256",
+      "source": "russh-keys PublicKey::fingerprint"
+    },
+    {
+      "name": "credential store service",
+      "group": "remote",
+      "value": "Ezplorer",
+      "estimated": true
+    },
+    {
+      "name": "ftp connect timeout",
+      "group": "remote",
+      "value": 15,
+      "unit": "s",
+      "estimated": true
+    },
+    {
+      "name": "sftp connect timeout",
+      "group": "remote",
+      "value": 20,
+      "unit": "s",
+      "estimated": true
+    },
+    {
+      "name": "transfer chunk",
+      "group": "remote",
+      "value": 65536,
+      "unit": "bytes",
+      "estimated": true
+    },
+    {
+      "name": "site manager key",
+      "group": "keyboard",
+      "value": "Ctrl+Shift+O",
+      "estimated": true
+    },
+    {
+      "name": "argument separator",
+      "group": "startup",
+      "value": ",",
+      "source": "observed command-line behaviour"
+    },
+    {
+      "name": "argument buffer length",
+      "group": "startup",
+      "value": 260,
+      "unit": "characters",
+      "source": "observed command-line behaviour"
+    },
+    {
+      "name": "switches case-insensitive",
+      "group": "startup",
+      "value": true,
+      "source": "observed command-line behaviour"
+    },
+    {
+      "name": "switch /N new window",
+      "group": "startup",
+      "value": "/N",
+      "source": "observed command-line behaviour"
+    },
+    {
+      "name": "switch /E folder tree",
+      "group": "startup",
+      "value": "/E",
+      "source": "observed command-line behaviour"
+    },
+    {
+      "name": "switch /EXPAND",
+      "group": "startup",
+      "value": "/EXPAND",
+      "source": "observed command-line behaviour"
+    },
+    {
+      "name": "switch /ROOT",
+      "group": "startup",
+      "value": "/ROOT,<path>",
+      "source": "observed command-line behaviour"
+    },
+    {
+      "name": "switch /SELECT",
+      "group": "startup",
+      "value": "/SELECT,<path>",
+      "source": "observed command-line behaviour"
+    },
+    {
+      "name": "switch /SEPARATE",
+      "group": "startup",
+      "value": "/SEPARATE",
+      "source": "observed command-line behaviour"
+    },
+    {
+      "name": "relative path base",
+      "group": "startup",
+      "value": "current directory",
+      "source": "observed command-line behaviour"
+    },
+    {
+      "name": "default folder",
+      "group": "startup",
+      "value": "Documents (CSIDL 5)",
+      "source": "observed command-line behaviour"
+    },
+    {
+      "name": "typed path history key",
+      "group": "address bar",
+      "value": "Explorer\\TypedPaths",
+      "source": "registry"
+    },
+    {
+      "name": "typed path history length",
+      "group": "address bar",
+      "value": 25,
+      "estimated": true
+    },
+    {
+      "name": "folders listed first",
+      "group": "file list",
+      "value": true,
+      "estimated": true
+    },
+    {
+      "name": "natural name order",
+      "group": "file list",
+      "value": true,
+      "source": "windows.storage.dll imports StrCmpLogicalW"
+    },
+    {
+      "name": "size column unit",
+      "group": "file list",
+      "value": "KB rounded up",
+      "estimated": true
+    },
+    {
+      "name": "status size significant digits",
+      "group": "file list",
+      "value": 3,
+      "source": "windows.storage.dll imports StrFormatByteSizeW"
+    },
+    {
+      "name": "hidden files shown by default",
+      "group": "file list",
+      "value": false,
+      "estimated": true
+    },
+    {
+      "name": "extensions shown by default",
+      "group": "file list",
+      "value": true,
+      "estimated": true
+    },
+    {
+      "name": "file operations engine",
+      "group": "file actions",
+      "value": "shell32 IFileOperation",
+      "source": "Windows shell API (same component File Explorer uses)"
+    },
+    {
+      "name": "copy suffix",
+      "group": "file actions",
+      "value": " - 복사본",
+      "source": "made by Windows (FOF_RENAMEONCOLLISION), seen in a live test"
+    },
+    {
+      "name": "new folder name",
+      "group": "file actions",
+      "value": "새 폴더",
+      "estimated": true
+    },
+    {
+      "name": "delete goes to recycle bin",
+      "group": "file actions",
+      "value": true,
+      "source": "FOF_ALLOWUNDO | FOFX_RECYCLEONDELETE"
+    },
+    {
+      "name": "icons and thumbnails",
+      "group": "pictures",
+      "value": "shell32 IShellItemImageFactory::GetImage",
+      "source": "Windows shell API (same source File Explorer uses)"
+    },
+    {
+      "name": "preview handler lookup key",
+      "group": "pictures",
+      "value": "{8895b1c6-b41f-4c1c-a562-0d564250836f}",
+      "source": "Windows shell preview handler registration"
+    },
+    {
+      "name": "key binding file",
+      "group": "keyboard",
+      "value": "%APPDATA%\\Ezplorer\\Key Bindings.json",
+      "source": "fman analysis: Key Bindings.json in the user's settings plugin"
+    },
+    {
+      "name": "keys used per binding",
+      "group": "keyboard",
+      "value": "first only",
+      "source": "fman analysis: controller handle_shortcut keys[0]"
+    },
+    {
+      "name": "user bindings before defaults",
+      "group": "keyboard",
+      "value": true,
+      "source": "fman analysis: KeyBindings.load prepends"
+    },
+    {
+      "name": "bad binding entries",
+      "group": "keyboard",
+      "value": "skipped with a message",
+      "source": "fman analysis: sanitize_key_bindings"
+    },
+    {
+      "name": "command palette shortcut",
+      "group": "command palette",
+      "value": "Ctrl+Shift+P",
+      "source": "fman analysis: Key Bindings (Windows).json"
+    },
+    {
+      "name": "palette matcher tiers",
+      "group": "command palette",
+      "value": "word starts, then letters in order",
+      "source": "fman analysis: CommandPalette._MATCHERS"
+    },
+    {
+      "name": "palette sort within tier",
+      "group": "command palette",
+      "value": "(length, name)",
+      "source": "fman analysis: CommandPalette._suggest_commands"
+    },
+    {
+      "name": "palette remembers last search until cancelled",
+      "group": "command palette",
+      "value": true,
+      "source": "fman analysis: CommandPalette.__call__"
+    },
+    {
+      "name": "palette minimum rows",
+      "group": "command palette",
+      "value": 7,
+      "source": "fman analysis: quicksearch min_num_items_to_display"
+    },
+    {
+      "name": "palette maximum rows",
+      "group": "command palette",
+      "value": 12,
+      "estimated": true
+    },
+    {
+      "name": "go to shortcut",
+      "group": "go to",
+      "value": "Ctrl+P",
+      "source": "fman Key Bindings (Windows).json"
+    },
+    {
+      "name": "go to sort key",
+      "group": "go to",
+      "value": "(-visits, length, lower-case path)",
+      "source": "fman core/commands/goto.py _sorted"
+    },
+    {
+      "name": "go to matcher tiers",
+      "group": "go to",
+      "value": "path starts with, name starts with, contains, letters in order",
+      "source": "fman core/commands/goto.py SuggestLocations._MATCHERS"
+    },
+    {
+      "name": "visit history cap",
+      "group": "go to",
+      "value": 500,
+      "unit": "folders",
+      "source": "fman goto.py on_path_changed"
+    },
+    {
+      "name": "visit history after shrinking",
+      "group": "go to",
+      "value": 250,
+      "unit": "folders",
+      "source": "fman goto.py _shrink_visited_paths"
+    },
+    {
+      "name": "visit history cleanup budget",
+      "group": "go to",
+      "value": 0.01,
+      "unit": "s",
+      "source": "fman goto.py _remove_nonexistent"
+    },
+    {
+      "name": "seed folders when history is at most",
+      "group": "go to",
+      "value": 2,
+      "unit": "folders",
+      "source": "fman goto.py _get_visited_paths"
+    },
+    {
+      "name": "index search when text is longer than",
+      "group": "go to",
+      "value": 2,
+      "unit": "characters",
+      "source": "fman goto.py _gather_dirs"
+    },
+    {
+      "name": "index rows asked",
+      "group": "go to",
+      "value": 5,
+      "source": "fman goto.py find_folders_starting_with"
+    },
+    {
+      "name": "index folders kept",
+      "group": "go to",
+      "value": 10,
+      "source": "fman goto.py _gather_dirs"
+    },
+    {
+      "name": "index path field",
+      "group": "go to",
+      "value": "System.ItemUrl",
+      "source": "live read-only Windows Search query on this computer"
+    },
+    {
+      "name": "index wait limit",
+      "group": "go to",
+      "value": 0.7,
+      "unit": "s",
+      "estimated": true
+    },
+    {
+      "name": "select shortcut",
+      "group": "selection",
+      "value": "Space",
+      "source": "fman Key Bindings.json toggle_selection"
+    },
+    {
+      "name": "select and move shortcut",
+      "group": "selection",
+      "value": "Insert",
+      "source": "fman Key Bindings (Windows).json move_cursor_down toggle_selection"
+    },
+    {
+      "name": "deselect shortcut",
+      "group": "selection",
+      "value": "Ctrl+D",
+      "source": "fman Key Bindings (Windows).json deselect; asked for by the person"
+    },
+    {
+      "name": "recycle bin shortcut",
+      "group": "selection",
+      "value": "Delete",
+      "source": "File Explorer; Ctrl+D removed at the person's request"
+    },
+    {
+      "name": "Space keeps the cursor in place",
+      "group": "selection",
+      "value": true,
+      "source": "fman core/commands ToggleSelection"
+    },
+    {
+      "name": "cursor moves keep a Space selection",
+      "group": "selection",
+      "value": true,
+      "source": "fman move_cursor_* without toggle_selection"
+    },
+    {
+      "name": "range adds to a Space selection",
+      "group": "selection",
+      "value": true,
+      "estimated": true
+    },
+    {
+      "name": "Space right after selecting keeps every selected item",
+      "group": "selection",
+      "value": true,
+      "estimated": true
+    },
+    {
+      "name": "undo steps kept",
+      "group": "file actions",
+      "value": 50,
+      "estimated": true
+    },
+    {
+      "name": "forbidden name characters",
+      "group": "file actions",
+      "value": "\\ / : * ? \" < > |",
+      "estimated": true
+    },
+    {
+      "name": "auto refresh interval",
+      "group": "file list",
+      "value": 1.5,
+      "unit": "s",
+      "estimated": true
+    },
+    {
+      "name": "sidebar right-click opens the item first",
+      "group": "sidebar menu",
+      "value": true,
+      "source": "UI Automation read of running File Explorer (ev_f815d036)"
+    },
+    {
+      "name": "item menu source",
+      "group": "right-click menu",
+      "value": "shell32 IContextMenu via IShellFolder::GetUIObjectOf",
+      "source": "Windows shell API (same component File Explorer uses)"
+    },
+    {
+      "name": "this pc shell name",
+      "group": "right-click menu",
+      "value": "::{20D04FE0-3AEA-1069-A2D8-08002B30309D}",
+      "source": "documented shell CLSID"
+    },
+    {
+      "name": "verbs run inside Ezplorer",
+      "group": "right-click menu",
+      "value": "open, explore, opennewwindow, rename",
+      "estimated": true
+    },
+    {
+      "name": "settings shortcut",
+      "group": "settings",
+      "value": "Ctrl+,",
+      "source": "asked for by the person"
+    },
+    {
+      "name": "settings pages",
+      "group": "settings",
+      "value": "일반, 모양, 단축키",
+      "source": "asked for by the person"
+    },
+    {
+      "name": "settings apply at once",
+      "group": "settings",
+      "value": true,
+      "estimated": true
+    },
+    {
+      "name": "default theme",
+      "group": "settings",
+      "value": "light",
+      "estimated": true
+    },
+    {
+      "name": "Windows theme value",
+      "group": "settings",
+      "value": "AppsUseLightTheme",
+      "source": "Windows registry HKCU Themes\\Personalize"
+    },
+    {
+      "name": "Windows theme check interval",
+      "group": "settings",
+      "value": 2,
+      "unit": "s",
+      "estimated": true
+    },
+    {
+      "name": "zip folder program id",
+      "group": "archives",
+      "value": "CompressedFolder",
+      "source": "registry .zip"
+    },
+    {
+      "name": "archive folder program id",
+      "group": "archives",
+      "value": "ArchiveFolder",
+      "source": "registry .7z .rar .tar .gz"
+    },
+    {
+      "name": "cab folder program id",
+      "group": "archives",
+      "value": "CABFolder",
+      "source": "registry .cab"
+    },
+    {
+      "name": "folders inside archives open in the same window",
+      "group": "archives",
+      "value": true,
+      "source": "observed behaviour"
+    },
+    {
+      "name": "download mark kept on files taken out",
+      "group": "archives",
+      "value": true,
+      "source": "live probe"
+    },
+    {
+      "name": "formats that accept new files",
+      "group": "archives",
+      "value": "zip",
+      "source": "live probe of Windows drop handlers"
+    },
+    {
+      "name": "delete inside ZIP is permanent and asks",
+      "group": "archives",
+      "value": true,
+      "source": "Windows asks the same question; seen in a live probe"
+    },
+    {
+      "name": "cut from a ZIP removes the entry after the paste",
+      "group": "cut and paste",
+      "value": true,
+      "source": "asked for by the person"
+    },
+    {
+      "name": "cut into a ZIP removes the original after the write",
+      "group": "cut and paste",
+      "value": true,
+      "source": "asked for by the person"
+    },
+    {
+      "name": "Windows ZIP delete works for UTF-8 Korean names",
+      "group": "cut and paste",
+      "value": false,
+      "source": "live probe on this computer, 21 delete cases"
+    },
+    {
+      "name": "cut from read-only archives",
+      "group": "cut and paste",
+      "value": "refused",
+      "source": "Windows menu of 7z and cab items has no cut"
+    },
+    {
+      "name": "copy suffix inside a ZIP",
+      "group": "cut and paste",
+      "value": " - 복사본",
+      "source": "Windows copy naming seen in a live test"
+    },
+    {
+      "name": "ZIP in use retry",
+      "group": "cut and paste",
+      "value": 10,
+      "unit": "s",
+      "estimated": true
+    },
+    {
+      "name": "file clipboard",
+      "group": "clipboard",
+      "value": "Windows OLE clipboard, CF_HDROP",
+      "source": "Windows shell clipboard formats; cross-process probe"
+    },
+    {
+      "name": "cut drop effect",
+      "group": "clipboard",
+      "value": 2,
+      "source": "Preferred DropEffect, cross-process probe"
+    },
+    {
+      "name": "copy drop effect",
+      "group": "clipboard",
+      "value": 5,
+      "source": "Preferred DropEffect, cross-process probe"
+    },
+    {
+      "name": "paste sends Paste Succeeded move",
+      "group": "clipboard",
+      "value": false,
+      "source": "live test: shell32 data object recycles its files on that signal"
+    },
+    {
+      "name": "private copies kept",
+      "group": "clipboard",
+      "value": 24,
+      "unit": "h",
+      "estimated": true
+    },
+    {
+      "name": "cut copies kept after leaving the clipboard",
+      "group": "clipboard",
+      "value": 10,
+      "unit": "min",
+      "estimated": true
+    },
+    {
+      "name": "archive search depth",
+      "group": "archives",
+      "value": 64,
+      "unit": "folders",
+      "estimated": true
+    },
+    {
+      "name": "wait for ZIP writes when closing",
+      "group": "archives",
+      "value": 120,
+      "unit": "s",
+      "estimated": true
+    },
+    {
+      "name": "page keys",
+      "group": "keyboard",
+      "value": "PgUp, PgDown",
+      "source": "File Explorer list keys; asked for by the person"
+    },
+    {
+      "name": "page step keeps one row in view",
+      "group": "keyboard",
+      "value": true,
+      "estimated": true
+    },
+    {
+      "name": "page key goes to the edge row on screen first",
+      "group": "keyboard",
+      "value": true,
+      "source": "Windows list view behaviour (estimated from use, not traced)",
+      "estimated": true
+    },
+    {
+      "name": "drag out engine",
+      "group": "drag and drop",
+      "value": "shell32 SHDoDragDrop with the shell data object",
+      "source": "Windows shell API (what File Explorer drags with)"
+    },
+    {
+      "name": "effects offered for archive items",
+      "group": "drag and drop",
+      "value": "copy",
+      "source": "Ezplorer's own: only Ezplorer takes entries out of a ZIP"
+    },
+    {
+      "name": "drive bar red threshold",
+      "group": "this pc",
+      "value": 90,
+      "unit": "%",
+      "estimated": true
+    },
+    {
+      "name": "panes",
+      "group": "panes",
+      "value": 2,
+      "source": "asked for by the person (2026-11-23)"
+    },
+    {
+      "name": "pane split",
+      "group": "panes",
+      "value": "side by side, vertical line",
+      "source": "asked for by the person (2026-11-23)"
+    },
+    {
+      "name": "pane split default",
+      "group": "panes",
+      "value": 0.5,
+      "estimated": true
+    },
+    {
+      "name": "pane narrowest share",
+      "group": "panes",
+      "value": 15,
+      "unit": "%",
+      "estimated": true
+    },
+    {
+      "name": "pane line hit width",
+      "group": "panes",
+      "value": 7,
+      "unit": "px",
+      "estimated": true
+    },
+    {
+      "name": "pane header height",
+      "group": "panes",
+      "value": 30,
+      "unit": "px",
+      "estimated": true
+    },
+    {
+      "name": "sidebar opens in",
+      "group": "panes",
+      "value": "the focused pane",
+      "source": "asked for by the person (2026-11-23)"
+    },
+    {
+      "name": "sidebar middle click opens in",
+      "group": "panes",
+      "value": "the other pane, focus kept",
+      "estimated": true
+    },
+    {
+      "name": "address bar shows",
+      "group": "panes",
+      "value": "the focused pane",
+      "source": "asked for by the person (2026-11-23)"
+    },
+    {
+      "name": "switch pane keys",
+      "group": "keyboard",
+      "value": "Ctrl+Tab, Ctrl+Shift+Tab, Tab, Shift+Tab",
+      "source": "asked for by the person (2026-11-23)"
+    },
+    {
+      "name": "tabs",
+      "group": "panes",
+      "value": "none",
+      "source": "asked for by the person (2026-11-23)"
+    },
+    {
+      "name": "sidebar toggle key",
+      "group": "keyboard",
+      "value": "Ctrl+B",
+      "source": "asked for by the person (a rebindable key); Ctrl+B as in VS Code",
+      "estimated": true
+    },
+    {
+      "name": "unfocused pane selection",
+      "group": "panes",
+      "value": "grey, no cursor",
+      "estimated": true
+    },
+    {
+      "name": "edit key",
+      "group": "keyboard",
+      "value": "F4",
+      "source": "asked for by the person (2026-11-23)"
+    },
+    {
+      "name": "copy to other pane key",
+      "group": "keyboard",
+      "value": "F5",
+      "source": "asked for by the person (2026-11-23)"
+    },
+    {
+      "name": "move to other pane key",
+      "group": "keyboard",
+      "value": "F6",
+      "source": "asked for by the person (2026-11-23)"
+    },
+    {
+      "name": "named new folder key",
+      "group": "keyboard",
+      "value": "F7",
+      "source": "asked for by the person (2026-11-23)"
+    },
+    {
+      "name": "default editor",
+      "group": "settings",
+      "value": "notepad.exe",
+      "estimated": true
+    },
+    {
+      "name": "F4-F7 outside folders",
+      "group": "panes",
+      "value": "nothing",
+      "source": "asked for by the person (2026-11-23)"
+    },
+    {
+      "name": "picked items without a selection",
+      "group": "panes",
+      "value": "the cursor's item",
+      "estimated": true
+    },
+    {
+      "name": "details column order",
+      "group": "file list",
+      "value": "이름, 크기, 수정한 날짜, 유형",
+      "source": "asked for by the person (2026-11-23)"
+    },
+    {
+      "name": "hidden items key",
+      "group": "keyboard",
+      "value": "Ctrl+.",
+      "source": "asked for by the person (2026-11-23)"
+    },
+    {
+      "name": "typing filter match",
+      "group": "typing filter",
+      "value": "case-insensitive regular-expression search in the name",
+      "source": "fman analysis FILTER_SPEC.md (SortedFileSystemModel._accepts)"
+    },
+    {
+      "name": "typing filter cursor",
+      "group": "typing filter",
+      "value": "first name starting with the text",
+      "source": "fman analysis FILTER_SPEC.md (FilterBar)"
+    },
+    {
+      "name": "typing filter box margin",
+      "group": "typing filter",
+      "value": 5,
+      "unit": "px",
+      "source": "fman analysis FILTER_SPEC.md (FilterBar placement)"
+    },
+    {
+      "name": "typing filter box height",
+      "group": "typing filter",
+      "value": 28,
+      "unit": "px",
+      "estimated": true
+    },
+    {
+      "name": "typing filter box min width",
+      "group": "typing filter",
+      "value": 120,
+      "unit": "px",
+      "estimated": true
+    },
+    {
+      "name": "typing filter cleared on folder change",
+      "group": "typing filter",
+      "value": true,
+      "source": "fman analysis FILTER_SPEC.md (_on_location_changed)"
+    },
+    {
+      "name": "typing filter invalid pattern",
+      "group": "typing filter",
+      "value": "plain text",
+      "estimated": true
+    },
+    {
+      "name": "sort per pane",
+      "group": "panes",
+      "value": true,
+      "source": "asked for by the person (2026-11-28)"
+    },
+    {
+      "name": "column widths per pane",
+      "group": "panes",
+      "value": true,
+      "source": "asked for by the person (2026-11-28)"
+    },
+    {
+      "name": "folders first when descending",
+      "group": "file list",
+      "value": true,
+      "source": "asked for by the person (2026-11-28)"
+    },
+    {
+      "name": "tile keys on 홈 / 내 PC",
+      "group": "this pc",
+      "value": "arrows, Home/End, PgUp/PgDown, Enter",
+      "source": "asked for by the person (2026-11-28)"
+    },
+    {
+      "name": "share list",
+      "group": "network",
+      "value": "disk shares of the computer, without $ shares",
+      "source": "Windows netapi32 NetShareEnum level 1"
+    },
+    {
+      "name": "login errors",
+      "group": "network",
+      "value": "5, 86, 1219, 1244, 1326",
+      "source": "Windows error codes"
+    },
+    {
+      "name": "network computers kept",
+      "group": "network",
+      "value": 20,
+      "estimated": true
+    },
+    {
+      "name": "network folders watched for changes",
+      "group": "network",
+      "value": false,
+      "estimated": true
+    },
+    {
+      "name": "ftp data mode default",
+      "group": "remote",
+      "value": "Auto",
+      "source": "asked for by the person (2026-11-28)"
+    },
+    {
+      "name": "ftp auto order ipv4",
+      "group": "remote",
+      "value": "PASV, EPSV, PORT, EPRT",
+      "source": "asked for by the person (2026-11-28)"
+    },
+    {
+      "name": "ftp auto order ipv6",
+      "group": "remote",
+      "value": "EPSV, EPRT",
+      "source": "asked for by the person (2026-11-28)"
+    },
+    {
+      "name": "ftp filename encoding default",
+      "group": "remote",
+      "value": "Auto (UTF-8 by FEAT UTF8, else CP949 for names that are not UTF-8)",
+      "source": "asked for by the person (2026-11-28)"
+    },
+    {
+      "name": "ftp reply timeout",
+      "group": "remote",
+      "value": 30,
+      "unit": "s",
+      "estimated": true
+    },
+    {
+      "name": "ftp active mode wait",
+      "group": "remote",
+      "value": 20,
+      "unit": "s",
+      "estimated": true
+    },
+    {
+      "name": "ftp data read/write timeout",
+      "group": "remote",
+      "value": 60,
+      "unit": "s",
+      "estimated": true
+    },
+    {
+      "name": "ftp nlst folder probes",
+      "group": "remote",
+      "value": 300,
+      "estimated": true
+    },
+    {
+      "name": "communication log lines per site",
+      "group": "remote",
+      "value": 3000,
+      "estimated": true
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+[package]
+name = "ezplorer"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "A dual-pane file manager for Windows, modelled on fman"
+
+[dependencies]
+eframe = "0.31"
+image = { version = "0.25", default-features = false, features = ["png"] }
+chrono = "0.4"
+trash = "5"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+flate2 = "1"
+crc32fast = "1"
+raw-window-handle = "0.6"
+# FTP / FTPS / SFTP (remote/): chosen to build from Rust code alone, with the OS's own TLS and
+# credential store, so Windows x64, Windows ARM64 and macOS all build without a C toolchain
+# beyond the usual one. russh stays on 0.44, the last release whose cryptography is pure Rust
+# (later ones need ring or aws-lc, which need clang/CMake on Windows ARM64).
+russh = "=0.44.1"
+russh-keys = "=0.44.0"
+russh-sftp = "2.0"
+async-trait = "0.1"
+tokio = { version = "1", features = ["rt", "net", "io-util", "sync", "time", "macros"] }
+# FTP / FTPS is Ezplorer's own protocol code (remote/ftp/): all five data modes (PASV, EPSV,
+# PORT, EPRT, automatic), filename bytes kept as the server sent them, CP949 / EUC-KR / Shift-JIS
+# names, and a log. TLS is the OS's own through native-tls; encodings through encoding_rs.
+native-tls = "0.2"
+encoding_rs = "0.8"
+keyring = { version = "3", features = ["windows-native", "apple-native"] }
+
+[dev-dependencies]
+# the test FTP server resets connections on purpose (SO_LINGER 0), as some servers do
+socket2 = "0.6"
+
+[target.'cfg(windows)'.dependencies]
+windows-core = "0.58"
+windows = { version = "0.58", features = [
+    "implement",
+    "Win32_Foundation",
+    "Win32_System_Com",
+    "Win32_System_Ole",
+    "Win32_System_Variant",
+    "Win32_System_DataExchange",
+    "Win32_System_Memory",
+    "Win32_System_SystemServices",
+    "Win32_System_Threading",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+    "Win32_UI_Shell_PropertiesSystem",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_Graphics_Gdi",
+] }
+windows-sys = { version = "0.59", features = [
+    "Win32_Globalization",
+    "Win32_Security",
+    "Win32_Foundation",
+    "Win32_Storage_FileSystem",
+    "Win32_NetworkManagement_NetManagement",
+    "Win32_NetworkManagement_WNet",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_System_Com",
+    "Win32_System_Registry",
+    "Win32_UI_Input_KeyboardAndMouse",
+] }
+
+[profile.release]
+opt-level = 3
